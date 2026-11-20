@@ -7,7 +7,7 @@ SOURCE FragmentType.cc UDPFragment.cc
   )
 
   include(ArtdaqCorePlugins)
-  cet_build_plugin(OTS artdaq::fragmentNameHelper LIBRARIES REG otsdaq::artdaq-ots_Overlays)
+  cet_build_plugin(OTS artdaq::fragmentNameHelper LIBRARIES REG otsdaq-artdaqinterface::artdaq-ots_Overlays otsdaq::Macros)
 
 
 install_headers()

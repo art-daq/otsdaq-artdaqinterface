@@ -377,7 +377,15 @@ bool ots::UDPReceiver::isTimerExpired_()
 void ots::UDPReceiver::stop()
 {
 	TLOG(TLVL_DEBUG) << "Stopping...";
-	// #pragma message "Using default implementation of UDPReceiver::stop()"
+
+	// should_stop() is true by now, so the receive loop exits within its poll timeout;
+	// join here so that the next start() does not replace a thread that is still joinable
+	// (that calls std::terminate and the board reader dies at the second Start)
+	if(receiverThread_ && receiverThread_->joinable())
+		receiverThread_->join();
+	receiverThread_.reset(nullptr);
+
+	TLOG(TLVL_DEBUG) << "Stopped.";
 }
 
 //==============================================================================
