@@ -1,5 +1,5 @@
-#include "otsdaq/Macros/TablePluginMacros.h"
 #include "otsdaq-artdaqinterface/TablePlugins/ARTDAQDataLoggerTable.h"
+#include "otsdaq/Macros/TablePluginMacros.h"
 
 using namespace ots;
 

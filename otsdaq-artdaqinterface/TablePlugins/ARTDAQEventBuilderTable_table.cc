@@ -1,5 +1,5 @@
-#include "otsdaq/Macros/TablePluginMacros.h"
 #include "otsdaq-artdaqinterface/TablePlugins/ARTDAQEventBuilderTable.h"
+#include "otsdaq/Macros/TablePluginMacros.h"
 
 #include <fstream>  // for std::ofstream
 

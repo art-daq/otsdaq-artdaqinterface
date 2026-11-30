@@ -630,7 +630,8 @@ void ARTDAQTableBase::insertMetricsBlock(std::ostream&      out,
                                          const std::string& parentPath,
                                          ConfigurationTree  daqNode)
 {
-	SlowControlsTableBase::insertMetricsBlock(out, tabStr, commentStr, parentPath, daqNode);
+	SlowControlsTableBase::insertMetricsBlock(
+	    out, tabStr, commentStr, parentPath, daqNode);
 }  // end insertMetricsBlock()
 
 //==============================================================================

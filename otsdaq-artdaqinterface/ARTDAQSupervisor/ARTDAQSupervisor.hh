@@ -18,8 +18,8 @@
 #include <thread>
 
 #include "artdaq/ExternalComms/CommanderInterface.hh"
-#include "otsdaq/CoreSupervisors/CoreSupervisorBase.h"
 #include "otsdaq-artdaqinterface/TablePlugins/ARTDAQTableBase/ARTDAQTableBase.h"
+#include "otsdaq/CoreSupervisors/CoreSupervisorBase.h"
 
 namespace ots
 {
