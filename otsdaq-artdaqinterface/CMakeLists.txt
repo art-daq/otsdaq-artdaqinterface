@@ -1,0 +1,7 @@
+add_subdirectory(TablePlugins)
+add_subdirectory(ARTDAQReaderCore)
+add_subdirectory(DataProcessorPlugins)
+add_subdirectory(ARTDAQDataManager)
+add_subdirectory(ARTDAQCoreSupervisors)
+add_subdirectory(ARTDAQSupervisor)
+add_subdirectory(ARTDAQOnlineMonitor)
