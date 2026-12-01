@@ -237,9 +237,7 @@ void ARTDAQProducer::resumeProcessingData(void) { ARTDAQReaderProcessorBase::res
 ///
 //==============================================================================
 void ARTDAQProducer::startProcessingData(std::string runNumber)
-{
-	ARTDAQReaderProcessorBase::start(runNumber);
-}
+{ ARTDAQReaderProcessorBase::start(runNumber); }
 ///	__COUT__ << "\tStart" << __E__;
 ///
 ///	art::RunID runId((art::RunNumber_t)boost::lexical_cast<art::RunNumber_t>(runNumber));

@@ -170,8 +170,6 @@ unsigned int ARTDAQRoutingManagerTable::slowControlsHandlerConfig(
 //==============================================================================
 /// return out file path
 std::string ARTDAQRoutingManagerTable::setFilePath() const
-{
-	return SLOWCONTROL_PV_FILE_PATH;
-}
+{ return SLOWCONTROL_PV_FILE_PATH; }
 
 DEFINE_OTS_TABLE(ARTDAQRoutingManagerTable)

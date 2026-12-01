@@ -192,8 +192,6 @@ unsigned int ARTDAQEventBuilderTable::slowControlsHandlerConfig(
 //==============================================================================
 /// return out file path
 std::string ARTDAQEventBuilderTable::setFilePath() const
-{
-	return SLOWCONTROL_PV_FILE_PATH;
-}
+{ return SLOWCONTROL_PV_FILE_PATH; }
 
 DEFINE_OTS_TABLE(ARTDAQEventBuilderTable)

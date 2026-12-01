@@ -188,8 +188,6 @@ unsigned int ARTDAQBoardReaderTable::slowControlsHandlerConfig(
 //==============================================================================
 /// return out file path
 std::string ARTDAQBoardReaderTable::setFilePath() const
-{
-	return SLOWCONTROL_PV_FILE_PATH;
-}
+{ return SLOWCONTROL_PV_FILE_PATH; }
 
 DEFINE_OTS_TABLE(ARTDAQBoardReaderTable)

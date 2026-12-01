@@ -232,9 +232,7 @@ void ARTDAQConsumer::resumeProcessingData(void) { ARTDAQReaderProcessorBase::res
 
 //==============================================================================
 void ARTDAQConsumer::startProcessingData(std::string runNumber)
-{
-	ARTDAQReaderProcessorBase::start(runNumber);
-}
+{ ARTDAQReaderProcessorBase::start(runNumber); }
 //{
 //	__COUT__ << "\tStart" << __E__;
 //

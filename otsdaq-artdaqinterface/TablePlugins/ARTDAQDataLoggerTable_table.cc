@@ -190,8 +190,6 @@ unsigned int ARTDAQDataLoggerTable::slowControlsHandlerConfig(
 //==============================================================================
 /// return out file path
 std::string ARTDAQDataLoggerTable::setFilePath() const
-{
-	return SLOWCONTROL_PV_FILE_PATH;
-}
+{ return SLOWCONTROL_PV_FILE_PATH; }
 
 DEFINE_OTS_TABLE(ARTDAQDataLoggerTable)

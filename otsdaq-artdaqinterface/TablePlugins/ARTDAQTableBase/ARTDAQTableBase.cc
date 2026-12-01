@@ -532,7 +532,7 @@ void ARTDAQTableBase::insertParameters(std::ostream&      out,
 					{
 						auto cfgMgr = parameterGroupLink.getConfigurationManager();
 						value       = cfgMgr->getTableByName(potentialTable)
-						            ->getFclValueForARTDAQ(cfgMgr, key);
+						                  ->getFclValueForARTDAQ(cfgMgr, key);
 					}
 					catch(const std::runtime_error& e)
 					{
@@ -1440,8 +1440,8 @@ void ARTDAQTableBase::outputOnlineMonitorFHICL(const ConfigurationTree& monitorN
 			int disp_fake_rank =
 			    dispatcherLink.getNode("DispatcherID").getValueWithDefault<int>(200);
 
-			size_t max_fragment_size = monitorNode.getNode("max_fragment_size_words")
-			                               .getValueWithDefault(0x100000);
+			size_t      max_fragment_size = monitorNode.getNode("max_fragment_size_words")
+			                                    .getValueWithDefault(0x100000);
 			std::string transfer_plugin_type = monitorNode.getNode("transfer_plugin_type")
 			                                       .getValueWithDefault("Autodetect");
 
@@ -1657,7 +1657,7 @@ void ARTDAQTableBase::insertArtProcessBlock(std::ostream&      out,
 
 		POPTAB;
 		OUT << "} # end services\n\n";  // end services
-	}                                   //end services
+	}  //end services
 	else
 	{
 		__COUTS__(3) << "No services found" << __E__;
@@ -1798,7 +1798,7 @@ void ARTDAQTableBase::insertArtProcessBlock(std::ostream&      out,
 
 		POPTAB;
 		OUT << "} # end outputs\n\n";  // end outputs
-	}                                  //end outputs
+	}  //end outputs
 	else
 	{
 		__COUTS__(3) << "No outputs found" << __E__;
@@ -3328,7 +3328,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 								score += tmpscore;
 							}
 							__COUTVS__(2, score);
-						}                         //end config group score calc
+						}  //end config group score calc
 						if(nameSplit.size() > 0)  //include context group in score
 						{
 							//match key to right of decimal and name to left of decimal
@@ -3393,8 +3393,8 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 							__COUTVS__(2, bestName);
 						}
 					}  //end score handling
-				}      //end file handling
-			}          //end directory search loop for best layout file
+				}  //end file handling
+			}  //end directory search loop for best layout file
 
 			if(bestName != "")
 			{
@@ -3832,8 +3832,8 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 									--i;  //rewind for multiNodeNames[i] erase
 								}
 							}  //end loop to trim multinode candidates
-						}      //end applying layout template name rule
-					}          //end match to layout name templates
+						}  //end applying layout template name rule
+					}  //end match to layout name templates
 
 					__COUTV__(nodeName);
 					__COUTV__(StringMacros::vectorToString(multiNodeNames));
@@ -3885,7 +3885,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 								if(j < multiNodeNames[0].size() &&
 								   k < multiNodeNames[i].size())
 									++score;  // found a matching letter!
-							}                 // end forward score loop
+							}  // end forward score loop
 
 							__COUTVS__(3, score);
 
@@ -3920,7 +3920,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 								if(j < multiNodeNames[0].size() &&
 								   k < multiNodeNames[i].size())
 									++score;  // found a matching letter!
-							}                 // end backward score loop
+							}  // end backward score loop
 
 							__COUTVS__(3, score / 2.0);
 
@@ -4613,7 +4613,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 								{
 									if(i < hyphenLo)
 										hyphenLo = i;  // start hyphen
-										               //else continue hyphen
+									                   //else continue hyphen
 								}
 								else  // new comma
 								{
@@ -4642,13 +4642,13 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 									isFirst = false;
 								}
 							}
-						}     // end all integer handling
+						}  // end all integer handling
 						else  // not all integers, so csv
 						{
 							multiNodeString = StringMacros::vectorToString(wildcards);
 							nodeFixedWildcardLength =
 							    0;  //wipe out fixed length rule if not all numbers
-						}           // end not-all integer handling
+						}  // end not-all integer handling
 
 						__COUTV__(multiNodeString);
 						__COUTV__(nodeFixedWildcardLength);
@@ -4739,7 +4739,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 									{
 										if(i < hyphenLo)
 											hyphenLo = i;  // start hyphen
-											               //else continue hyphen
+										                   //else continue hyphen
 									}
 									else  // new comma
 									{
@@ -4771,14 +4771,14 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 										isFirst = false;
 									}
 								}
-							}     // end all integer handling
+							}  // end all integer handling
 							else  // not all integers, so csv
 							{
 								hostArrayString = StringMacros::vectorToString(wildcards);
 								hostFixedWildcardLength =
 								    0;  //wipe out fixed length rule if not all numbers
-							}           // end not-all integer handling
-						}               // end wildcard need handling
+							}  // end not-all integer handling
+						}  // end wildcard need handling
 						__COUTV__(hostArrayString);
 						__COUTV__(hostFixedWildcardLength);
 					}  // end node name printer syntax handling
@@ -4863,7 +4863,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 				__COUTV__(hostArrayString);
 				__COUT__ << "Done with extraction of node '" << nodeName << "'" << __E__;
 			}  //end main node extraction loop
-		}      // end processor type handling
+		}  // end processor type handling
 
 	}  // end artdaq app loop
 
@@ -5339,7 +5339,7 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 						    appPropertyTable.tableView_->findCol(
 						        XDAQContextTable::colAppProperty_.colPropertyGroupID_));
 					}  // end property create loop
-				}      // end create app property entries
+				}  // end create app property entries
 
 				{
 					std::stringstream ss;
@@ -5370,7 +5370,7 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 				       "created table versions."
 				    << __E__;
 				throw;  // re-throw
-			}           // end catch
+			}  // end catch
 
 			__COUT_INFO__ << "Edits complete for new artdaq Supervisor! Created '"
 			              << appUID << "'" << __E__;
@@ -6525,8 +6525,8 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 											}  //end ART Process Name cache handling
 
 										}  //end col caching handling
-									}      //end col loop
-								}          //end cache handling
+									}  //end col loop
+								}  //end cache handling
 
 								if(originalRow !=
 								   TableView::
@@ -7578,8 +7578,8 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 
 						isFirst = false;
 					}  // end multi-node loop
-				}      // end multi-node handling
-			}          // end node record loop
+				}  // end multi-node handling
+			}  // end node record loop
 
 			{  // delete record handling
 				__COUT__ << "Deleting '" << nodeTypePair.first
@@ -7654,7 +7654,7 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 		            "created table versions."
 		         << __E__;
 		throw;  // re-throw
-	}           // end catch
+	}  // end catch
 
 	__COUT__ << "Edits complete for artdaq nodes and subsystems.. now save and activate "
 	            "groups, and update aliases!"
