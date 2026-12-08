@@ -1623,7 +1623,62 @@ catch(...)
 void ARTDAQSupervisor::transitionStopping(toolbox::Event::Reference /*event*/)
 try
 {
-	__SUP_COUT__ << "Stopping..." << __E__;
+	// Stop sequence, ordered across subsystems (subsystem-iterations under a top-level,
+	// plain iterations when standalone — see getSubsystemSyncStepIndex()):
+	//   The Gateway collects, over all state machines in the system, the largest
+	//   getMaxReadyForEventGenerationStopIteration(); event generation stops at that step.
+	//   artdaq stops (do_stop_running) at that step + 1 + offset, so that events already
+	//   generated are still read out. The offset is the environment variable
+	//   OTS_ARTDAQ_STOP_ITERATION_OFFSET (0 if not defined); an experiment sets it to
+	//   make room for its own steps between the end of event generation and the artdaq stop.
+	unsigned int artdaqStopIterationOffset = 0;
+	{
+		const char* artdaqStopIterationOffsetString =
+		    getenv("OTS_ARTDAQ_STOP_ITERATION_OFFSET");
+		if(artdaqStopIterationOffsetString != nullptr &&
+		   std::string(artdaqStopIterationOffsetString).size())
+		{
+			try
+			{
+				artdaqStopIterationOffset = std::stoul(artdaqStopIterationOffsetString);
+			}
+			catch(...)
+			{
+				__SUP_SS__ << "Illegal value '" << artdaqStopIterationOffsetString
+				           << "' of environment variable OTS_ARTDAQ_STOP_ITERATION_OFFSET; "
+				              "it must be an unsigned integer."
+				           << __E__;
+				__SUP_SS_THROW__;
+			}
+		}
+	}
+	const unsigned int artdaqStopIteration =
+	    RunControlStateMachine::getMaxReadyForEventGenerationStopIteration() + 1 +
+	    artdaqStopIterationOffset;
+	const unsigned int stopIteration =
+	    RunControlStateMachine::getSubsystemSyncStepIndex();
+
+	if(stopIteration < artdaqStopIteration)
+	{
+		__SUP_COUT_INFO__ << "Step " << stopIteration
+		                  << ": idle, waiting for event generation to stop; artdaq stops at step "
+		                  << artdaqStopIteration << " (event generation stops at step "
+		                  << RunControlStateMachine::getMaxReadyForEventGenerationStopIteration()
+		                  << ", OTS_ARTDAQ_STOP_ITERATION_OFFSET = "
+		                  << artdaqStopIterationOffset << ")." << __E__;
+		RunControlStateMachine::indicateSubsystemSyncStepWork();
+		return;
+	}
+	if(stopIteration > artdaqStopIteration)
+	{
+		// artdaq was already stopped at its step; others are still stopping
+		__SUP_COUT_INFO__ << "Step " << stopIteration
+		                  << ": idle, artdaq was stopped at step " << artdaqStopIteration
+		                  << "." << __E__;
+		return;
+	}
+
+	__SUP_COUT__ << "Step " << stopIteration << ": Stopping..." << __E__;
 	set_thread_message_("Stopping");
 	std::lock_guard<std::recursive_timed_mutex> lk(daqinterface_pythonMutex_);
 	getDAQState_();
