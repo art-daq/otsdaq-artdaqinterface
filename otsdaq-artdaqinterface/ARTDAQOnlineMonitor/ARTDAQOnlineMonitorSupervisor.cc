@@ -416,7 +416,13 @@ void ots::ARTDAQOnlineMonitorSupervisor::RunArt(
 				break;
 			}
 
-			TLOG((restart_art_ ? TLVL_WARNING : TLVL_ERROR))
+			// ending the art process with a signal at a stop is what this supervisor does itself, not an error
+			bool stopped_here =
+			    stopping_art_ && status.si_code == CLD_KILLED &&
+			    (status.si_status == SIGKILL || status.si_status == SIGINT);
+			TLOG((stopped_here   ? TLVL_INFO
+			      : restart_art_ ? TLVL_WARNING
+			                     : TLVL_ERROR))
 			    << "art process " << pid << " " << exit_type << " " << status.si_status
 			    << (status.si_code == CLD_DUMPED ? " (core dumped)" : "")
 			    << " after running for " << std::setprecision(2) << std::fixed
@@ -434,6 +440,7 @@ void ots::ARTDAQOnlineMonitorSupervisor::StartArtProcess(const std::string& conf
 	std::unique_lock<std::mutex> lk(start_art_mutex);
 	// TraceLock lk(start_art_mutex, 15, "StartArtLock");
 	restart_art_   = should_restart_art_;
+	stopping_art_  = false;
 	auto startTime = std::chrono::steady_clock::now();
 
 	art_pid_ = std::shared_ptr<std::atomic<pid_t>>(new std::atomic<pid_t>(-1));
@@ -462,7 +469,8 @@ void ots::ARTDAQOnlineMonitorSupervisor::StartArtProcess(const std::string& conf
 
 void ots::ARTDAQOnlineMonitorSupervisor::ShutdownArtProcess()
 {
-	restart_art_ = false;
+	restart_art_  = false;
+	stopping_art_ = true;
 	// current_art_config_file_ = nullptr;
 	// current_art_pset_ = fhicl::ParameterSet();
 
@@ -516,8 +524,8 @@ void ots::ARTDAQOnlineMonitorSupervisor::ShutdownArtProcess()
 		}
 	}
 
-	TLOG(TLVL_WARNING) << "art process did not exit within " << int_wait_ms
-	                   << " ms of SIGINT, killing it";
+	TLOG(TLVL_INFO) << "art process did not exit within " << int_wait_ms
+	                << " ms of SIGINT, killing it";
 	while(check_pid())
 	{
 		{
