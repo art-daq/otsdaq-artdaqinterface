@@ -157,7 +157,7 @@ void ots::UDPReceiver::receiveLoop_()
 				    << static_cast<int>(peekBuffer[1]) << "!" << std::dec;
 				TLOG(TLVL_TRACE) << "peekBuffer[1] == expectedPacketNumber_: " << std::hex
 				                 << static_cast<int>(peekBuffer[1])
-				                 << " =?= " << (int)expectedPacketNumber_;
+				                 << " =?= " << static_cast<int>(expectedPacketNumber_);
 				TLOG(TLVL_TRACE)
 				    << "peekBuffer: 0: " << std::hex << static_cast<int>(peekBuffer[0])
 				    << ", 1: " << std::hex << static_cast<int>(peekBuffer[1])
@@ -201,7 +201,7 @@ void ots::UDPReceiver::receiveLoop_()
 					std::unique_lock<std::mutex> lock(receiveBufferLock_);
 					TLOG(TLVL_TRACE)
 					    << "Now placing UDP datagram with sequence number " << std::hex
-					    << (int)seqNum << " into buffer." << std::dec;
+					    << static_cast<int>(seqNum) << " into buffer." << std::dec;
 					receiveBuffers_.push_back(receiveBuffer);
 
 					++expectedPacketNumber_;
@@ -317,7 +317,7 @@ void ots::UDPReceiver::ProcessData_(artdaq::FragmentPtrs& output, size_t totalSi
 	}
 
 	DataType dataType = getDataType((packetBuffers_.front()).at(0));
-	thisFrag.set_hdr_type((int)dataType);
+	thisFrag.set_hdr_type(static_cast<int>(dataType));
 	int pos = 0;
 	for(auto jj = packetBuffers_.begin(); jj != packetBuffers_.end(); ++jj)
 	{

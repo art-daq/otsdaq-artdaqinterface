@@ -271,7 +271,7 @@ ARTDAQSupervisor::ARTDAQSupervisor(xdaq::ApplicationStub* stub)
 	}
 	CorePropertySupervisorBase::theTRACEController_ =
 	    new ARTDAQSupervisorTRACEController();
-	((ARTDAQSupervisorTRACEController*)CorePropertySupervisorBase::theTRACEController_)
+	(static_cast<ARTDAQSupervisorTRACEController*>(CorePropertySupervisorBase::theTRACEController_))
 	    ->setSupervisorPtr(this);
 
 	__SUP_COUT__ << "Constructed." << __E__;

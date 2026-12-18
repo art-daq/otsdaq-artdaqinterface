@@ -95,11 +95,11 @@ static void maybeResetFHiCLTimingTrace()
 
 const std::string 	ARTDAQTableBase::ARTDAQ_FCL_PATH = std::string(__ENV__("USER_DATA")) + "/" + "ARTDAQConfigurations/";
 const std::string 	ARTDAQTableBase::ARTDAQ_CONFIG_LAYOUTS_PATH =
-    (((getenv("SERVICE_DATA_PATH") == NULL)
+    (((getenv("SERVICE_DATA_PATH") == nullptr)
           ? (std::string(getenv("USER_DATA")) + "/ServiceData")
           : std::string(getenv("SERVICE_DATA_PATH")))) +
     "/ConfigurationGUI_artdaqLayouts/";
-const bool			ARTDAQTableBase::ARTDAQ_DONOTWRITE_FCL = ((getenv("OTS_FCL_DONOTWRITE") == NULL) ? false : true);
+const bool			ARTDAQTableBase::ARTDAQ_DONOTWRITE_FCL = ((getenv("OTS_FCL_DONOTWRITE") == nullptr) ? false : true);
 
 const std::string 	ARTDAQTableBase::ARTDAQ_SUPERVISOR_CLASS = "ots::ARTDAQSupervisor";
 const std::string 	ARTDAQTableBase::ARTDAQ_SUPERVISOR_TABLE = "ARTDAQSupervisorTable";
@@ -228,7 +228,7 @@ const std::string& ARTDAQTableBase::getTypeString(ARTDAQAppType type)
 		return processTypes_.ROUTER;
 	}
 	// return "UNKNOWN";
-	__SS__ << "Illegal translation attempt for type '" << (unsigned int)type << "'"
+	__SS__ << "Illegal translation attempt for type '" << static_cast<unsigned int>(type) << "'"
 	       << __E__;
 	__SS_THROW__;
 }  // end getTypeString()
@@ -3219,7 +3219,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 			while((entry = readdir(pDIR)))
 			{
 				name = std::string(entry->d_name);
-				type = int(entry->d_type);
+				type = static_cast<int>(entry->d_type);
 
 				__COUTS__(2) << type << " " << name << "\n" << std::endl;
 
@@ -4070,8 +4070,8 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 								//    with hostname, meaning this group should be the wildcard,
 								//    NOT the one we fix)
 								unsigned int bestRunToFix   = 0;
-								unsigned int fewestUnique   = (unsigned int)-1;
-								unsigned int lowestHostCorr = (unsigned int)-1;
+								unsigned int fewestUnique   = static_cast<unsigned int>(-1);
+								unsigned int lowestHostCorr = static_cast<unsigned int>(-1);
 								for(unsigned int r = 0; r < runs.size(); ++r)
 								{
 									std::set<std::string> uniqueVals;
@@ -4495,7 +4495,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 						       !commonChunks[0].empty())
 						    {
 							    size_t trailingDigits = 0;
-							    for(int ci = (int)commonChunks[0].size() - 1; ci >= 0;
+							    for(int ci = static_cast<int>(commonChunks[0].size()) - 1; ci >= 0;
 							        --ci)
 							    {
 								    if(commonChunks[0][ci] >= '0' &&
@@ -4600,7 +4600,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 							// need ints in vector for random access to for hyphenating
 							std::vector<unsigned int> intWildcards;
 							for(auto& wildcard : wildcards)
-								intWildcards.push_back(strtol(wildcard.c_str(), 0, 10));
+								intWildcards.push_back(strtol(wildcard.c_str(), nullptr, 10));
 
 							__COUTV__(StringMacros::vectorToString(intWildcards));
 
@@ -4726,7 +4726,7 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 								std::vector<unsigned int> intWildcards;
 								for(auto& wildcard : wildcards)
 									intWildcards.push_back(
-									    strtol(wildcard.c_str(), 0, 10));
+									    strtol(wildcard.c_str(), nullptr, 10));
 
 								__COUTV__(StringMacros::vectorToString(intWildcards));
 
@@ -5375,7 +5375,7 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 			__COUT_INFO__ << "Edits complete for new artdaq Supervisor! Created '"
 			              << appUID << "'" << __E__;
 
-			if(0)  //keep for debugging save process
+			if(false)  //keep for debugging save process
 			{
 				__SS__ << "DEBUG blocking artdaq supervisor save!" << __E__;
 				__SS_THROW__;
@@ -7150,7 +7150,7 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 						    row,
 						    commentCol);
 						typeTable.tableView_->setValueAsString(author, row, authorCol);
-						typeTable.tableView_->setValue(time(0), row, timestampCol);
+						typeTable.tableView_->setValue(time(nullptr), row, timestampCol);
 
 						__COUTTV__(typeTable
 						               .tableView_  //comment
@@ -7507,7 +7507,7 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 											artTable->tableView_->setValueAsString(
 											    author, artRow, artAuthorCol);
 											artTable->tableView_->setValue(
-											    time(0), artRow, artTimestampCol);
+											    time(nullptr), artRow, artTimestampCol);
 										}
 										else
 										{
@@ -7661,7 +7661,7 @@ void ARTDAQTableBase::setAndActivateARTDAQSystem(
 	         << __E__;
 
 	TableGroupKey newConfigurationGroupKey;
-	if(0)  //keep for debugging save process
+	if(false)  //keep for debugging save process
 	{
 		__SS__ << "DEBUG blocking save!" << __E__;
 		__SS_THROW__;

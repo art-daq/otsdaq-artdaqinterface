@@ -143,8 +143,6 @@ class ARTDAQSupervisor : public CoreSupervisorBase
 	time_t                             last_thread_progress_update_;
 	std::map<std::string, std::string> label_to_proc_type_map_;
 
-	unsigned int cachedMinReadyForEventGenerationStartIteration_ = 0;
-
 	/// returns the full traceback; summaryOut (optional) gets "ExcType: message" for
 	/// user-facing errors
 	std::string capturePyErr(std::string label = "", std::string* summaryOut = nullptr);

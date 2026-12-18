@@ -100,7 +100,7 @@ void ots::JSONDispatcher::analyze(art::Event const& evt)
 	art::EventNumber_t eventNumber = evt.event();
 	TLOG(TLVL_INFO, "JSONDispatcher")
 	    << "Received event with sequence ID " << eventNumber;
-	if((int)eventNumber % prescale_ == 0)
+	if(static_cast<int>(eventNumber) % prescale_ == 0)
 	{
 		// std::cout << __COUT_HDR_FL__ << "JSONDispatcher dispatching event" <<
 		// std::endl;
@@ -161,12 +161,12 @@ void ots::JSONDispatcher::analyze(art::Event const& evt)
 				{
 					outputJSON << "[";
 					auto it = bb.dataBegin();
-					outputJSON << std::hex << "\"0x" << (int)*it << "\"" << std::dec;
+					outputJSON << std::hex << "\"0x" << static_cast<int>(*it) << "\"" << std::dec;
 					++it;
 
 					for(; it != bb.dataEnd(); ++it)
 					{
-						outputJSON << "," << std::hex << "\"0x" << (int)*it << "\""
+						outputJSON << "," << std::hex << "\"0x" << static_cast<int>(*it) << "\""
 						           << std::dec;
 					}
 					outputJSON << "]";
