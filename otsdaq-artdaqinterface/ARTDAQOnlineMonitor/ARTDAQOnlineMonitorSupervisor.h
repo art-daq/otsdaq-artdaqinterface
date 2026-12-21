@@ -43,6 +43,7 @@ class ARTDAQOnlineMonitorSupervisor : public CoreSupervisorBase
 	std::string                         config_file_name_;
 	std::shared_ptr<std::atomic<pid_t>> art_pid_;
 	std::atomic<bool>                   restart_art_;
+	std::atomic<bool>                   stopping_art_{false};  ///< true while this supervisor itself ends the art process
 	bool                                should_restart_art_;
 	int                                 minimum_art_lifetime_s_{5};
 	int                                 partition_;
