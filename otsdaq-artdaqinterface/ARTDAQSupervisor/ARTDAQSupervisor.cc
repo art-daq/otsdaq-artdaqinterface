@@ -1640,9 +1640,10 @@ try
 		{
 			try
 			{
-				artdaqStopIterationOffset = std::stoul(artdaqStopIterationOffsetString);
+				artdaqStopIterationOffset =
+				    static_cast<unsigned int>(std::stoul(artdaqStopIterationOffsetString));
 			}
-			catch(...)
+			catch(const std::exception&)  // std::invalid_argument or std::out_of_range from std::stoul
 			{
 				__SUP_SS__
 				    << "Illegal value '" << artdaqStopIterationOffsetString
