@@ -64,16 +64,16 @@ ots::JSONDispatcher::JSONDispatcher(fhicl::ParameterSet const& pset)
 	// << std::endl;  std::cout << __COUT_HDR_FL__ << "JSONDispatcher setting
 	// reuse_address option" << std::endl;
 	boost::system::error_code ec;
-	socket_.set_option(boost::asio::socket_base::reuse_address(true), ec);
-	if(ec)
+	auto ret = socket_.set_option(boost::asio::socket_base::reuse_address(true), ec);
+	if(ret || ec)
 	{
 		TLOG(TLVL_ERROR, "JSONDispatcher")
 		    << "An error occurred setting reuse_address: " << ec.message() << std::endl;
 	}
 	// std::cout << __COUT_HDR_FL__ << "JSONDispatcher setting broadcast option" <<
 	// std::endl;
-	socket_.set_option(boost::asio::socket_base::broadcast(true), ec);
-	if(ec)
+	ret = socket_.set_option(boost::asio::socket_base::broadcast(true), ec);
+	if(ret || ec)
 	{
 		TLOG(TLVL_ERROR, "JSONDispatcher")
 		    << "An error occurred setting broadcast: " << ec.message() << std::endl;
@@ -161,13 +161,14 @@ void ots::JSONDispatcher::analyze(art::Event const& evt)
 				{
 					outputJSON << "[";
 					auto it = bb.dataBegin();
-					outputJSON << std::hex << "\"0x" << static_cast<int>(*it) << "\"" << std::dec;
+					outputJSON << std::hex << "\"0x" << static_cast<int>(*it) << "\""
+					           << std::dec;
 					++it;
 
 					for(; it != bb.dataEnd(); ++it)
 					{
-						outputJSON << "," << std::hex << "\"0x" << static_cast<int>(*it) << "\""
-						           << std::dec;
+						outputJSON << "," << std::hex << "\"0x" << static_cast<int>(*it)
+						           << "\"" << std::dec;
 					}
 					outputJSON << "]";
 				}

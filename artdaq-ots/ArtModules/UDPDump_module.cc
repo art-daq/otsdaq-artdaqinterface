@@ -97,7 +97,8 @@ void ots::UDPDump::analyze(art::Event const& evt)
 				addr.sin_addr.s_addr = md->address;
 				inet_ntop(AF_INET, &(addr.sin_addr), buf, INET_ADDRSTRLEN);
 
-				std::cout << __COUT_HDR_FL__ << "Board port number = " << (static_cast<int>(md->port))
+				std::cout << __COUT_HDR_FL__
+				          << "Board port number = " << (static_cast<int>(md->port))
 				          << ", address = " << std::string(buf) << std::endl;
 			}
 
@@ -105,13 +106,14 @@ void ots::UDPDump::analyze(art::Event const& evt)
 			if(type == 0 || type > 2)
 			{
 				auto it = bb.dataBegin();
-				std::cout << __COUT_HDR_FL__ << std::hex << "0x" << static_cast<int>(*it) << std::endl;
+				std::cout << __COUT_HDR_FL__ << std::hex << "0x" << static_cast<int>(*it)
+				          << std::endl;
 				++it;
 
 				for(; it != bb.dataEnd(); ++it)
 				{
-					std::cout << __COUT_HDR_FL__ << ", " << std::hex << "0x" << static_cast<int>(*it)
-					          << std::endl;
+					std::cout << __COUT_HDR_FL__ << ", " << std::hex << "0x"
+					          << static_cast<int>(*it) << std::endl;
 				}
 			}
 			else

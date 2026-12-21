@@ -73,72 +73,107 @@ static void maybeResetFHiCLTimingTrace()
 	fhiclTraceLastActivity_ = now;
 }
 
-// clang-format off
-
-#define				FCL_COMMENT_POSITION	65
-#define				TABSZ					4
+#define FCL_COMMENT_POSITION 65
+#define TABSZ 4
 
 /// OUTCF:   (X)string + (C)comment, with tree-path + (F)field
-#define				OUTCF(X,C,F)			{ std::stringstream outSs; outSs << X; addCommentWhitespace(outSs, tabStr.size()*TABSZ + commentStr.size() + outSs.str().size()); outSs << (C) << (std::string(C).size()?" - ":"") << "from config-tree: " << parentPath << (std::string(F).size()?(std::string("/") + std::string(F)):std::string("")) << "\n"; OUT << outSs.str();}
+#define OUTCF(X, C, F)                                                              \
+	{                                                                               \
+		std::stringstream outSs;                                                    \
+		outSs << X;                                                                 \
+		addCommentWhitespace(                                                       \
+		    outSs, tabStr.size() * TABSZ + commentStr.size() + outSs.str().size()); \
+		outSs << (C) << (std::string(C).size() ? " - " : "")                        \
+		      << "from config-tree: " << parentPath                                 \
+		      << (std::string(F).size() ? (std::string("/") + std::string(F))       \
+		                                : std::string(""))                          \
+		      << "\n";                                                              \
+		OUT << outSs.str();                                                         \
+	}
 /// OUTC:    (X)string + (C)comment, with tree-path
-#define				OUTC(X,C)				OUTCF(X,C,"")
+#define OUTC(X, C) OUTCF(X, C, "")
 /// OUTCLF:  (X)string + (C)comment, with local tree-path + (F)field
-#define				OUTCLF(X,C,F)			{ std::stringstream outSs; outSs << X; addCommentWhitespace(outSs, tabStr.size()*TABSZ + commentStr.size() + outSs.str().size()); outSs << (C) << (std::string(C).size()?" - ":"") << "from config-tree: " << localParentPath << std::string(std::string(F).size()?("/" + std::string(F)):std::string("")) << "\n"; OUT << outSs.str();}
+#define OUTCLF(X, C, F)                                                             \
+	{                                                                               \
+		std::stringstream outSs;                                                    \
+		outSs << X;                                                                 \
+		addCommentWhitespace(                                                       \
+		    outSs, tabStr.size() * TABSZ + commentStr.size() + outSs.str().size()); \
+		outSs << (C) << (std::string(C).size() ? " - " : "")                        \
+		      << "from config-tree: " << localParentPath                            \
+		      << std::string(std::string(F).size() ? ("/" + std::string(F))         \
+		                                           : std::string(""))               \
+		      << "\n";                                                              \
+		OUT << outSs.str();                                                         \
+	}
 /// OUTCL:   (X)string + (C)comment, with local tree-path
-#define				OUTCL(X,C)				OUTCLF(X,C,"")
+#define OUTCL(X, C) OUTCLF(X, C, "")
 /// OUTCL2F: (X)string + (C)comment, with local2 tree-path + (F)field
-#define				OUTCL2F(X,C,F)			{ std::stringstream outSs; outSs << X; addCommentWhitespace(outSs, tabStr.size()*TABSZ + commentStr.size() + outSs.str().size()); outSs << (C) << (std::string(C).size()?" - ":"") << "from config-tree: " << localParentPath2 << (std::string(F).size()?(std::string("/") + std::string(F)):std::string("")) << "\n"; OUT << outSs.str();}
+#define OUTCL2F(X, C, F)                                                            \
+	{                                                                               \
+		std::stringstream outSs;                                                    \
+		outSs << X;                                                                 \
+		addCommentWhitespace(                                                       \
+		    outSs, tabStr.size() * TABSZ + commentStr.size() + outSs.str().size()); \
+		outSs << (C) << (std::string(C).size() ? " - " : "")                        \
+		      << "from config-tree: " << localParentPath2                           \
+		      << (std::string(F).size() ? (std::string("/") + std::string(F))       \
+		                                : std::string(""))                          \
+		      << "\n";                                                              \
+		OUT << outSs.str();                                                         \
+	}
 /// OUTCL2:  (X)string + (C)comment, with local2 tree-path
-#define				OUTCL2(X,C)				OUTCL2F(X,C,"")
+#define OUTCL2(X, C) OUTCL2F(X, C, "")
 /// Tree-path rule is, if the last link in the path is a group link with a specified group ID, then include in the last link
 
-
-const std::string 	ARTDAQTableBase::ARTDAQ_FCL_PATH = std::string(__ENV__("USER_DATA")) + "/" + "ARTDAQConfigurations/";
-const std::string 	ARTDAQTableBase::ARTDAQ_CONFIG_LAYOUTS_PATH =
+const std::string ARTDAQTableBase::ARTDAQ_FCL_PATH =
+    std::string(__ENV__("USER_DATA")) + "/" + "ARTDAQConfigurations/";
+const std::string ARTDAQTableBase::ARTDAQ_CONFIG_LAYOUTS_PATH =
     (((getenv("SERVICE_DATA_PATH") == nullptr)
           ? (std::string(getenv("USER_DATA")) + "/ServiceData")
           : std::string(getenv("SERVICE_DATA_PATH")))) +
     "/ConfigurationGUI_artdaqLayouts/";
-const bool			ARTDAQTableBase::ARTDAQ_DONOTWRITE_FCL = ((getenv("OTS_FCL_DONOTWRITE") == nullptr) ? false : true);
+const bool ARTDAQTableBase::ARTDAQ_DONOTWRITE_FCL =
+    ((getenv("OTS_FCL_DONOTWRITE") == nullptr) ? false : true);
 
-const std::string 	ARTDAQTableBase::ARTDAQ_SUPERVISOR_CLASS = "ots::ARTDAQSupervisor";
-const std::string 	ARTDAQTableBase::ARTDAQ_SUPERVISOR_TABLE = "ARTDAQSupervisorTable";
+const std::string ARTDAQTableBase::ARTDAQ_SUPERVISOR_CLASS = "ots::ARTDAQSupervisor";
+const std::string ARTDAQTableBase::ARTDAQ_SUPERVISOR_TABLE = "ARTDAQSupervisorTable";
 
-const std::string 	ARTDAQTableBase::ARTDAQ_READER_TABLE = "ARTDAQBoardReaderTable";
-const std::string 	ARTDAQTableBase::ARTDAQ_BUILDER_TABLE = "ARTDAQEventBuilderTable";
-const std::string 	ARTDAQTableBase::ARTDAQ_LOGGER_TABLE = "ARTDAQDataLoggerTable";
-const std::string 	ARTDAQTableBase::ARTDAQ_DISPATCHER_TABLE = "ARTDAQDispatcherTable";
-const std::string 	ARTDAQTableBase::ARTDAQ_MONITOR_TABLE = "ARTDAQMonitorTable";
-const std::string 	ARTDAQTableBase::ARTDAQ_ROUTER_TABLE = "ARTDAQRoutingManagerTable";
+const std::string ARTDAQTableBase::ARTDAQ_READER_TABLE     = "ARTDAQBoardReaderTable";
+const std::string ARTDAQTableBase::ARTDAQ_BUILDER_TABLE    = "ARTDAQEventBuilderTable";
+const std::string ARTDAQTableBase::ARTDAQ_LOGGER_TABLE     = "ARTDAQDataLoggerTable";
+const std::string ARTDAQTableBase::ARTDAQ_DISPATCHER_TABLE = "ARTDAQDispatcherTable";
+const std::string ARTDAQTableBase::ARTDAQ_MONITOR_TABLE    = "ARTDAQMonitorTable";
+const std::string ARTDAQTableBase::ARTDAQ_ROUTER_TABLE     = "ARTDAQRoutingManagerTable";
 
-const std::string 	ARTDAQTableBase::ARTDAQ_SUBSYSTEM_TABLE = "ARTDAQSubsystemTable";
-const std::string 	ARTDAQTableBase::ARTDAQ_DAQ_TABLE = "ARTDAQDaqTable";
-const std::string 	ARTDAQTableBase::ARTDAQ_DAQ_PARAMETER_TABLE = "ARTDAQDaqParameterTable";
-const std::string 	ARTDAQTableBase::ARTDAQ_ART_TABLE = "ARTDAQArtTable";
+const std::string ARTDAQTableBase::ARTDAQ_SUBSYSTEM_TABLE     = "ARTDAQSubsystemTable";
+const std::string ARTDAQTableBase::ARTDAQ_DAQ_TABLE           = "ARTDAQDaqTable";
+const std::string ARTDAQTableBase::ARTDAQ_DAQ_PARAMETER_TABLE = "ARTDAQDaqParameterTable";
+const std::string ARTDAQTableBase::ARTDAQ_ART_TABLE           = "ARTDAQArtTable";
 
-const std::string 	ARTDAQTableBase::ARTDAQ_TYPE_TABLE_HOSTNAME = "ExecutionHostname";
-const std::string   ARTDAQTableBase::ARTDAQ_TYPE_TABLE_ALLOWED_PROCESSORS = "AllowedProcessors";
-const std::string 	ARTDAQTableBase::ARTDAQ_TYPE_TABLE_SUBSYSTEM_LINK = "SubsystemLink";
-const std::string 	ARTDAQTableBase::ARTDAQ_TYPE_TABLE_SUBSYSTEM_LINK_UID = "SubsystemLinkUID";
+const std::string ARTDAQTableBase::ARTDAQ_TYPE_TABLE_HOSTNAME = "ExecutionHostname";
+const std::string ARTDAQTableBase::ARTDAQ_TYPE_TABLE_ALLOWED_PROCESSORS =
+    "AllowedProcessors";
+const std::string ARTDAQTableBase::ARTDAQ_TYPE_TABLE_SUBSYSTEM_LINK = "SubsystemLink";
+const std::string ARTDAQTableBase::ARTDAQ_TYPE_TABLE_SUBSYSTEM_LINK_UID =
+    "SubsystemLinkUID";
 
+const int         ARTDAQTableBase::NULL_SUBSYSTEM_DESTINATION = 0;
+const std::string ARTDAQTableBase::NULL_SUBSYSTEM_DESTINATION_LABEL =
+    "nullDestinationSubsystem";
 
-const int 			ARTDAQTableBase::NULL_SUBSYSTEM_DESTINATION = 0;
-const std::string 	ARTDAQTableBase::NULL_SUBSYSTEM_DESTINATION_LABEL = "nullDestinationSubsystem";
+ARTDAQTableBase::ARTDAQInfo ARTDAQTableBase::info_;
 
-ARTDAQTableBase::ARTDAQInfo 			ARTDAQTableBase::info_;
-
-ARTDAQTableBase::ColARTDAQSupervisor 	ARTDAQTableBase::colARTDAQSupervisor_;
-ARTDAQTableBase::ColARTDAQSubsystem 	ARTDAQTableBase::colARTDAQSubsystem_;
-ARTDAQTableBase::ColARTDAQReader 		ARTDAQTableBase::colARTDAQReader_;
-ARTDAQTableBase::ColARTDAQNotReader 	ARTDAQTableBase::colARTDAQNotReader_;
-ARTDAQTableBase::ColARTDAQDaq 			ARTDAQTableBase::colARTDAQDaq_;
-ARTDAQTableBase::ColARTDAQDaqParameter 	ARTDAQTableBase::colARTDAQDaqParameter_;
-ARTDAQTableBase::ColARTDAQArt			ARTDAQTableBase::colARTDAQArt_;
+ARTDAQTableBase::ColARTDAQSupervisor   ARTDAQTableBase::colARTDAQSupervisor_;
+ARTDAQTableBase::ColARTDAQSubsystem    ARTDAQTableBase::colARTDAQSubsystem_;
+ARTDAQTableBase::ColARTDAQReader       ARTDAQTableBase::colARTDAQReader_;
+ARTDAQTableBase::ColARTDAQNotReader    ARTDAQTableBase::colARTDAQNotReader_;
+ARTDAQTableBase::ColARTDAQDaq          ARTDAQTableBase::colARTDAQDaq_;
+ARTDAQTableBase::ColARTDAQDaqParameter ARTDAQTableBase::colARTDAQDaqParameter_;
+ARTDAQTableBase::ColARTDAQArt          ARTDAQTableBase::colARTDAQArt_;
 
 ///Note!!!! processTypes_ must be instantiate after the static artdaq table names (to construct map in constructor in .h)
-ARTDAQTableBase::ProcessTypes 			ARTDAQTableBase::processTypes_;
-
-// clang-format on
+ARTDAQTableBase::ProcessTypes ARTDAQTableBase::processTypes_;
 
 //==============================================================================
 /// TableBase
@@ -228,8 +263,8 @@ const std::string& ARTDAQTableBase::getTypeString(ARTDAQAppType type)
 		return processTypes_.ROUTER;
 	}
 	// return "UNKNOWN";
-	__SS__ << "Illegal translation attempt for type '" << static_cast<unsigned int>(type) << "'"
-	       << __E__;
+	__SS__ << "Illegal translation attempt for type '" << static_cast<unsigned int>(type)
+	       << "'" << __E__;
 	__SS_THROW__;
 }  // end getTypeString()
 
@@ -4069,9 +4104,10 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 								//    correspond to distinct digit values (high = correlated
 								//    with hostname, meaning this group should be the wildcard,
 								//    NOT the one we fix)
-								unsigned int bestRunToFix   = 0;
-								unsigned int fewestUnique   = static_cast<unsigned int>(-1);
-								unsigned int lowestHostCorr = static_cast<unsigned int>(-1);
+								unsigned int bestRunToFix = 0;
+								unsigned int fewestUnique = static_cast<unsigned int>(-1);
+								unsigned int lowestHostCorr =
+								    static_cast<unsigned int>(-1);
 								for(unsigned int r = 0; r < runs.size(); ++r)
 								{
 									std::set<std::string> uniqueVals;
@@ -4495,7 +4531,8 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 						       !commonChunks[0].empty())
 						    {
 							    size_t trailingDigits = 0;
-							    for(int ci = static_cast<int>(commonChunks[0].size()) - 1; ci >= 0;
+							    for(int ci = static_cast<int>(commonChunks[0].size()) - 1;
+							        ci >= 0;
 							        --ci)
 							    {
 								    if(commonChunks[0][ci] >= '0' &&
@@ -4600,7 +4637,8 @@ const ARTDAQTableBase::ARTDAQInfo& ARTDAQTableBase::getARTDAQSystem(
 							// need ints in vector for random access to for hyphenating
 							std::vector<unsigned int> intWildcards;
 							for(auto& wildcard : wildcards)
-								intWildcards.push_back(strtol(wildcard.c_str(), nullptr, 10));
+								intWildcards.push_back(
+								    strtol(wildcard.c_str(), nullptr, 10));
 
 							__COUTV__(StringMacros::vectorToString(intWildcards));
 
