@@ -1640,14 +1640,18 @@ try
 		{
 			try
 			{
-				artdaqStopIterationOffset = std::stoul(artdaqStopIterationOffsetString);
+				artdaqStopIterationOffset = static_cast<unsigned int>(
+				    std::stoul(artdaqStopIterationOffsetString));
 			}
-			catch(...)
+			catch(
+			    const std::
+			        exception&)  // std::invalid_argument or std::out_of_range from std::stoul
 			{
-				__SUP_SS__ << "Illegal value '" << artdaqStopIterationOffsetString
-				           << "' of environment variable OTS_ARTDAQ_STOP_ITERATION_OFFSET; "
-				              "it must be an unsigned integer."
-				           << __E__;
+				__SUP_SS__
+				    << "Illegal value '" << artdaqStopIterationOffsetString
+				    << "' of environment variable OTS_ARTDAQ_STOP_ITERATION_OFFSET; "
+				       "it must be an unsigned integer."
+				    << __E__;
 				__SUP_SS_THROW__;
 			}
 		}
@@ -1660,12 +1664,13 @@ try
 
 	if(stopIteration < artdaqStopIteration)
 	{
-		__SUP_COUT_INFO__ << "Step " << stopIteration
-		                  << ": idle, waiting for event generation to stop; artdaq stops at step "
-		                  << artdaqStopIteration << " (event generation stops at step "
-		                  << RunControlStateMachine::getMaxReadyForEventGenerationStopIteration()
-		                  << ", OTS_ARTDAQ_STOP_ITERATION_OFFSET = "
-		                  << artdaqStopIterationOffset << ")." << __E__;
+		__SUP_COUT_INFO__
+		    << "Step " << stopIteration
+		    << ": idle, waiting for event generation to stop; artdaq stops at step "
+		    << artdaqStopIteration << " (event generation stops at step "
+		    << RunControlStateMachine::getMaxReadyForEventGenerationStopIteration()
+		    << ", OTS_ARTDAQ_STOP_ITERATION_OFFSET = " << artdaqStopIterationOffset
+		    << ")." << __E__;
 		RunControlStateMachine::indicateSubsystemSyncStepWork();
 		return;
 	}
